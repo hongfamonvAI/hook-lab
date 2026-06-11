@@ -1,42 +1,10 @@
 # hook-lab
 
-A Claude Code skill that breaks down why a TikTok / Instagram Reels / YouTube Shorts video works — hook, script structure, style tags, viral factors, and rewrite angles for Chinese platforms (小红书 / 视频号).
+分析 TikTok / Instagram Reels / YouTube Shorts 视频，拆解 hook、脚本结构、爆款原因，并给出适配中文平台的改写方向。
 
-## What it does
+## 使用方式
 
-Run `/analyze <video-url>` in Claude Code and get:
-
-1. **Data panel** — views, likes, comments, shares, engagement rate
-2. **Hook breakdown** — hook type (curiosity gap / shocking stat / bold claim / ...), why it works, optimization ideas
-3. **Script structure** — segment-by-segment breakdown of the narrative arc
-4. **Style tags** — presentation format, content type, emotional tone
-5. **Why it went viral** — 2-3 concrete, specific reasons
-6. **Rewrite angles** — 3 ways to adapt the idea for 小红书 / 视频号 / TikTok
-
-Each analysis also gets appended as a short record to `results/analyzed-videos.md`, so you can build up a library of analyzed videos and ask Claude to compare patterns across them later.
-
-## How it works
-
-`scripts/analyze-video.py` extracts metadata and (when available) subtitles using [yt-dlp](https://github.com/yt-dlp/yt-dlp), with a fallback chain:
-
-1. `yt-dlp --dump-json` (with `--cookies-from-browser chrome` for Instagram/TikTok if needed)
-2. For TikTok, parse the page's embedded JSON (`__UNIVERSAL_DATA_FOR_REHYDRATION__`) directly if yt-dlp fails
-3. If both fail, Claude falls back to WebFetch on the URL
-4. If that also fails, Claude asks you to paste the transcript/data manually
-
-`SKILL.md` defines the analysis workflow Claude follows on top of the extracted data.
-
-## Installation
-
-Copy this folder into your Claude Code skills directory, keeping the folder name `hook-lab` (the internal script paths assume this):
-
-```bash
-cp -r hook-lab ~/.claude/skills/hook-lab
-```
-
-Requires `yt-dlp` (`pip3 install yt-dlp`).
-
-## Usage
+在 Claude Code 里运行：
 
 ```
 /analyze https://www.tiktok.com/@someone/video/1234567890
@@ -44,11 +12,30 @@ Requires `yt-dlp` (`pip3 install yt-dlp`).
 /analyze https://www.youtube.com/shorts/abcdefg
 ```
 
-## Limitations
+## 输出内容
 
-- Videos without auto-generated subtitles fall back to analyzing the title/description text — lower confidence, noted explicitly in the output
-- Instagram/TikTok extraction may need a logged-in Chrome session (`--cookies-from-browser chrome`) for some private/region-locked content
-- The TikTok HTML-parsing fallback depends on TikTok's current page structure and may break if they change it
+1. **数据面板** — 播放量、点赞、评论、转发、互动率
+2. **Hook 拆解** — Hook 类型、为什么能让人停下来、改写建议
+3. **脚本结构** — 按叙事逻辑分段，标注各段作用和节奏
+4. **风格标签** — 呈现方式、内容类型、情绪基调
+5. **为什么能爆** — 2-3 个具体原因，不泛泛而谈
+6. **改写方向** — 3 个可落地的角度，含 hook 示例和适配平台
+
+每次分析结果自动追加到 `results/analyzed-videos.md`，供跨视频对比使用。
+
+## 安装
+
+```bash
+cp -r hook-lab ~/.claude/skills/hook-lab
+pip3 install yt-dlp
+```
+
+## 提取失败时的回退
+
+1. yt-dlp 失败 → 尝试带 Chrome cookie 重试
+2. TikTok 仍失败 → 解析页面内嵌 JSON
+3. 以上均失败 → Claude 用 WebFetch 抓取页面
+4. 全部失败 → 提示用户手动粘贴文案和数据
 
 ## License
 
