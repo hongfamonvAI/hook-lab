@@ -4,6 +4,8 @@
 
 ## 使用方式
 
+在浏览器中直接运行（无需安装 Claude Code 或本地配置 `yt-dlp`）：[粘贴视频链接在线拆解 Hook 与脚本](https://socialistic.ai/zh/skill/hook-lab-64a8f5?utm_source=github&utm_medium=readme&utm_campaign=20261220-trendy-video-script-tools&utm_content=hyperlink)。
+
 在 Claude Code 里运行：
 
 ```
